@@ -1,0 +1,223 @@
+Kali Linux :
+    It the hackers favorite website.
+    Kali Linux the powerful and versatile distribution design.
+	Linux distribution designed for the digital forensics and penetration testing.
+	It is based on the Debian. It was developed by the offensive security.
+	it provides a vest number of array of tools.
+	Features that makes the platform valuable for Cybersecurity professionals ethical hackers and security experts.
+History of Kali Linux:
+    The Kali Linux is released in 2013 officially.
+	The Back Track Linux is first released in 2006.
+    Kali Linux is designed for forensics and penetration testing.
+    Kali Linux is the replacement of earlier Back track distribution.
+    The Kali Linux is based on the Debian Testing branch: most packages Kali uses are important from the Debian repositories.
+    Developed by the Mati Heroin and Davion Kearns of Offensive Security.
+Linux Distribution:
+    It is an operating system made from a software collection that includes the Linux and often a package management system.
+	Example: Ubuntu, and Read Hat.
+Kernel:
+    It is a computer programming at the core of a computer operating system with complete control over everything in the system.
+	It is the interaction between hardware and software.
+	It takes responsibility for deciding at any time which of the many running programs should be allocated to the processor.
+	Ram is used to store both program.
+	Kernel will decide the process of the memory in which the software be used at that time.
+	It handles peripherals like keyboard, monitors, printers and speakers.
+Shell:
+    The Shell and The Kernel are the best parts of this operating system.
+    When it receives from the user to performs any operation , then the request goes to the shell parts.
+	It is also know as the interpreter. 
+	It translates Human Program into Machine Language.
+	Then the request translates to the kernel.
+	It is used to run our commands, programs and shell scripts.
+Linux File System:
+    File Hierarchy Standard(FHS)project was begin in 1993.
+    it tells us how the directories should be organized and which file should be stored in which place.
+	the distribution are in a single reference point from which to work.
+/root(File System):
+    It is the top level system. the every file need to be boost the Linux System before another system is mounted.
+/Boot:
+    The proceeds of kernel and the communication are done the boot.
+	Bootloader configuration executable files needed to start a Linux Computer.
+/Bin:
+    
+	This directory includes user executable files.
+/Dev
+    The device file for all hardware devices connected to the system.
+	The hardware devices connecter device it is responsibility of dev.
+/Etc:
+    All the user file and local system configuration are stored here.
+/Lib:
+    The files needed to start the system are stored in lib.
+/Home:
+    It is directory storage is available for user file.
+	All the user files have to subdirectory inside /home.
+/mint:
+    It is a temporary mount point for basic file system that can be used at the time when administration is working or repairing a filesystem.
+/media:
+    A place for mounting external removable media devices like use thumb devices that might be linked.
+/opt: 
+    It stores optimal files like4d vendor supplied application program that must be placed here.
+/root:
+	It's the home directory for a root user. keep in mind that its not the '/' (root) file system.
+/tamp:
+	It is a temporary directory used by the OS and several program for storing temporary files.
+	user can store temporary files here.
+/Sbin:
+    There are system binary files. They are executables utilized for system administration.
+/user:
+    there are read-only shareable files ,including executable libraries and binaries and several documentation types.
+/var:
+    The variable data files are saved here. It contains MySQL, log files, other database files, email inboxes, web server data files, and much more.
+Linux file type:
+	When the navigating the Linux file system you are sure to encounter different file types.
+	1 - : Regular File
+	2 d : Directory
+	3 c : Character device File
+	4 b : Block Device File
+	5 s : Local Socket File
+	6 p : Name Pipe
+	7 I : Symbolic Link
+/Regular Files:
+	Most common file found on the Linux System. You can create a regular file with the touch commands
+/directory:
+	Directory is a second most common file type found in Linux. Directory can be created with the Mkdir.
+/ Character & block Device:
+	character and block device files allow user and program to communicate with hardware peripheral device.
+/Local socket Files:
+	Most Local domain sockets are used for communication between process. Generally, they used by services such as X windows, syslog and etc
+/Named Pice:
+	Named Pipes allow communication between two local processes. They can be created and removed with recommend
+/symbolic Link:
+	The Symbolic links is an administrator can assign a file or directory multiple identities.
+Installation of kali Linux in Windows:
+	Frist we have to open the chrome browser and search for the Virtual box
+	We have to download the virtual box and install it.
+	And again search for the kali Linux open the first link and click on the download.
+	and click on the victual machine and choice for the 64-bit. it will take some time to download
+	We have to install it.
+	First we have to open the it and we have to install it in the victual box.
+	Now it is ready to use. we to create the password and the user name.
+	After installation we are going to open it. In it open the fire fox and search for the Kali Linux repositories open it.
+	Open the terminal in the kali Linux and type sudo nano etc/atp/source and click enter. it is going to ask the user to enter the password. And again click on enter.
+	It redirecting to another page. clear the information given there and now again open the scroll down up to the switching kal main branch copy the link give below from deb to firmware and past it in the terminal were we cleared the given information.
+	again open the same website and copy another link the of kali snapshot from deb to firmware. And past the code in next line in the terminal.
+	again open the same website and copy another link the of kali experimental from deb to firmware. And past the code in the terminal.
+	again open the same website and copy another link the of kali bleeding edge from deb to firmware. And past the code in the terminal.
+	again open the same website and scroll down up to the source repositories an copy the link and same process.
+	After pasting all these code in terminal do ctrl + o and click on enter and click on  ctrl + x.(exit).
+	After that type this command sudo apt update and click on enter it is update the tutoreals.
+	uses are: we can update anything very easily without errors
+Roots:
+	To open the root just type the command sudo su and click on enter.
+	It is going to ask enter the password. After entering the password click on  enter the root@kali is opened.
+	The root user have high administration access.
+	We can delate some of the information using root.
+	Simply we can say that some kind of instructions. but we have to use that instructions very carefully.
+How to install or uninstall some certain files:
+	To install any file we have to write the command apt-get install filename(what we want to install).
+	To uninstall the file we have to write the command apt auto remove filename(which file we want to uninstall).
+Date and Day:
+	We have to write the command date.
+	To know about the calendar we have to write the command cal.
+	If the calendar is not there it will ask directly to download the calendar. We have to click Y.
+PWD(Present Working Directory):
+	
+	It tell your location.
+	To know your location we have write the command pwd.
+Command:
+	ls : list of documents in the file.
+	ls -l:total files in a same line.
+	ls -a:list of hidden files.
+	cd : change directory.
+	cd filename: It opens the file (the file we want to open).
+	cd .. :To exit from the opened file.
+	mkdir file name : Making directory.
+	. we can create one or more files at a time.
+	ex : mkdir a b c click enter it create folders at a time.
+	rm : remove folder.
+	. if the rm is not working then we will use rm -r.
+	rm -r folder name(that we want to remove) : to remove folder.
+	. to remove all folders at a time.
+	ex : rm -r a b c click enter to remove file.
+	.to create empty file, text, doc, the command is touch.
+	touch filename.mp3: empty folder.
+	touch filename.txt: for text.
+	touch filename.doc: for document.
+	test document:
+	. echo write some information and use <,> any symbol from both and save in any txt or doc or mp3.
+	command is echo .
+	ex : A is a good hacker > hacker.txt(click enter).
+	Then:
+	Type cat hacker.txt (it shows the information what we saved inside the hacker.txt).
+	To edit text
+	nano filename: to edit the information
+	ex : nano hacker.txt
+	. After editing click on ctrl + o and click enter and again ctrl + x 
+	. To see the edit text enter the command cat hacker.txt .
+	 copy command
+	. for example we created the folder. In folder we created file named with file.txt .
+	. Now we want to copy this file to home page. so the command we use is cp
+	ex : cp file.txt(click enter)
+	. to move the file we enter the command mv
+	ex : mv file. txt(click enter)
+Users &Groups:
+	To create a user the command is "sudo adduser username(what you want)".
+	. After you click on enter it is going to ask your old password.
+	. After entering your password you have to create a new password for new user.
+	To create a group the command is "sudo addgroup group name(what you want)".
+	. After you click on enter it is going to ask the your old password.
+	. After entering the password the group is created
+	. To know the weather the group is created of not just enter the command
+	 cat /etc/group(click on enter).
+	. the group created my us is shown at the last.
+	. Now we create the all users in one group.
+	. So first we have to check that in which group are users are there.
+	. So to check that the command we use is "groups username".
+	After that to change the group the command we use is "sudo usermod -aG groupname username(the user that you want to change the the group)".
+	. To add bash the command we use is sudo chsh -s /bin/bash filename.
+	Ex : sudo chch -s /bin/bash a .
+	. we can delete the users and groups:
+	To delete the user the command we use is sudo deluser filename 'or' sudo userdel filename.
+	Ex : sudo deluser a 'or' sudo userdel filename.
+	To delete the group the command we use is sudo delgroup filename 'or' sudo groupdel filename.
+	Ex : sudo delgroup a 'or' sudo groupdel a.
+Permission:
+	Now we going to discus about these three u g o a.
+	u means user.
+	To configure about the user we are going to use the 'u'.
+	g means group.
+	To configure about the group we are going to use the 'g'.
+	o means other.
+	To configure about the other we are going to use the 'o'.
+	a mean all three(user, group, other).
+	To configure about the user, group, other we are going use 'a'.
+	Again we are going to discus about the r w x + - =.
+	r means read.
+	w means write.
+	e means execute.
+	+ means Add permissions.
+	- means Remove permission.
+	= Set the permission to the specified values.
+	for knowing more about these:
+	1.we have to create the one file
+	2.now enter the command ls -l
+	3.we can see that the file created by us is shown is white because the x is no there in the rw
+	4.so to get the x there the command we use is chmod u+x filename .
+	To remove the x from there the command we use is chmod u-x file name.
+	Ex : lets create the file using the command:
+	touch test.txt(click on enter)
+	now we are going to add the x. so the command:
+	chmod u+x test.txt.
+	to remove the x the command is:
+	chmod u-x test.txt
+	so we can add these the r w x at a time the command we use is:
+	chmod a+rwx test.txt
+	We can use these command for folders also.
+Locals Server(file Sharing through LAN).
+	1.So first we are going to open home
+	2.In home open the file system in do write click and click on the open as root.
+	3.It is going to ask the password. after entering the password now we have to open the var in it open www.
+	4.in it delete the file html. and create the any one or two file in it so now open terminal.
+	5.Enter the command ifconfig.
+	6.then you can see the ip address. copy it and past it in the web browser of the Linux.
+	7.Now we can see the files ih the web what we created.
