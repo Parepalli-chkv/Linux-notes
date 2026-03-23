@@ -1,0 +1,520 @@
+The basic commands that ate used in Kali linux :
+	pwd    : Path name of the current working directory.
+	ls     : List
+	ls -l  : Long list
+	ls -la : List hidden files list too
+	cd     : Change path
+	~      : Home directory
+	cd ..  : oka directory munduki vellu
+Now we are going to learn how to create or remove the files
+	mkdir filename : Make a directory
+	Ex : mkdir kowshik
+	mkdir -p filename: make nested directories(This command is used to for create the folder in folder)
+	Ex : mkdir _p file/file1/file2
+	touch filename : To create their empty document
+	Ex : touch kowshik1
+	cp source desk : copy stuff(It is used to copy only the file)
+	cp -r directory name : recursive copy(It is used to copy the directory)
+	mv filename : to move or to rename the file
+	rm -r to remove the file
+	Ex : rm -r kowshik
+This are the basic commands for the linux.
+File permissions :
+	Any file permissions is divided into three types 
+	1.Others Permissions	: People other than owner and group
+	2.Group Permissions		: People who are in the same group as owner/ people who are in the group listed for the file
+	3.User/owner Permission : Person who has created the file.
+There are three types of premissions
+	-r(read) - view file contents or list directory -4
+	-w(write) - Modify file or directory contents -2
+	-x(exectue) - Run file as program or enter directories -1
+Commands that are used to change the file permission
+There are two types of commands :
+	1.chmod : It mean change mode
+	Formate : chmod filepermission filename
+	Ex : chmod 777 filename or chmod u=rwx,g=wx,o=rwx filename
+	2.chown : change the owner
+	Formate : chown us re filename Or chown user:group filename
+Mastering the searching the files
+There are four wild cards in it :
+	* - Match any character
+	Let us consider a file root_123.sh
+	Now to check the file the command we use is : ls *.sh
+	So it shows the file that ends withe the .sh
+	Format & Ex: ls *.sh
+	? - Match a single character
+		Examples : ls f?n - any file that has f in the first and n in ends
+				   ls ??? - any file that is exactly three characters long
+	[] - Try to match the character within this bracket
+		Examples : ls p[io]rn - list files with pi or po
+				 : ls f[og]r?e - list of files with fo or fg.
+	{} - Try to match world within this brackets
+		Examples : ls {find, data}.txt - list files with either find or data.
+Mastering GREP :
+	Grep search for pattern
+	command : grep "xxx"(pattern) filename
+	example : you created one text file and you written you are in collage and you saved it 
+	  grep "col" filename
+	  Output is you are in collage 
+Arguments that can be passed to search efficiently :
+	-n : show the number where you discovered the pattern
+	Example : grep -n "xxx" filename
+	-c : show the count of lines
+	Example : grep -c "xxx" filename
+	-i : ignore the case while searching
+	Example : grep -i "xxx" filename(it ignore the upper case and lower case)
+	-v : inverse, show me the line where the pattern is not present
+	Example : grep -v "xxx" filename
+	-e : search the multiple pattern
+	Example : grep -n "xxx" -e "zzz" filename
+grep using regular expression :
+	* - match 0 Or n number of occurrence - fil*e = fille, file, fillle
+	. - match any one character - fi.e = file, fine
+	[] - match the characters inside brackets - fi[ln]e = file, file
+	[^] - match all except the characters inside brackets
+	^ - match the lines that begin with - ^[0-9] = any line beginning with 0-9
+	$ - match the line that end with - $sh = Kush, aish
+grep with -E argument
+	+ - match 1 or more time - fil+e = file, fille, fillle
+	? - match 0 or 1 time - fil?e = fie, file
+	{m,n} - minimum value to maximum value - fil{3}e = file, fille, fillle
+Important command to know :
+	cat(concodination)
+	command - cat filename1
+	pro tip cat > filename will let you directly edit from bash
+	whoami(nen evarani) : to know which account you login
+	command : whoami
+	sudo(superuser do) : do some action with admin access
+File editor :
+	linux is a text based.
+	1.nano : simple text Editor
+	ctrl+x : exit the file
+	ctrl+w : search
+	ctrl+k/ctrl+^/ctrl+u = cut/copy/paste
+File Editor :
+	1. Vi(visual editor)
+	commands for vi filename
+	switch to insert mode : press I
+	save and quit: esc+:wq
+	quit without saving : esc+ add
+	Delete line :esc+dd
+	copy/paste : esc+yy/esc+p
+Piping and Redirection :
+	To combain the commands together we use | this is called piping
+	Examples : 
+	ls-l is a command
+	grep web - is a command
+	so ls -l | grep web - search for a file called web
+	ps aux | grep httpd - gives httpd process
+	cat file.txt | wc -| - filtering the number of line
+	netstat -tupln | grep LISTEN - filtering LISTENING ports
+	ls /usr/bin | wc -l - gives the count
+Redirection
+	these are three types of redirections
+	0 - stdin - standard input
+	1 - stdout - standard output - usually this is displayed on screen
+	2 - stderr - standard error - usually this is displayed on screen
+	To redirect you have to use '>'
+Example :
+	man grep >~/Desktop/grep.txt - this is to write stuff, but if there is already stuff in that file, it will be overwritten
+	man 2 read >>~/Desktop/grep.txt - using '>>' is to append to already existing data
+finding file made easy with find :
+	find Command is used to find files across the operating system
+	Command - find path -name "filename"
+	arrguments that can be used find path -iname(case insensitive search) "filename"
+	all the regular expression like *,?,[],{},+ can be used here
+	find path -type f (files only)
+	find path -type d (directories only)
+	find path -prem/u+w (file/directory id=s written by user)
+	find path -size +100M(Larger than 100mb)
+	find path -size -1M(smaller than 1mb)
+	find path -mtime -7(modification less than 7 days ago)
+	similarly -ctime can be used for created led than 7 days ago
+	mmin, cmin can be used if the user wants to specify it in ,minutes
+	Exectue command on the files found
+	find path -name "file" -exec command{}\;
+	{} -m taskes each file and executes the command on it 
+	/; - to exit the loop
+	Example : find /home -name "*" -exec grep "kowshik" {} \
+System Process :
+Process ante enti?
+	A running instance of a program
+	Each process has a unique PID (Process ID)
+	To know about the PID - the command is top
+	Parent and child Processes(Process tree)
+	Process states : running, sleeping stopped, Zombie
+Why is it important to us
+	Monitoring and managing processes is virtal for system health
+	Controlling resource usage
+	killing Unresponsive programs
+	Every PID has a PPID(parent process Id)
+PS Command :
+	Most Common Used command -nps aux or ps lax
+	The command aux means
+	a = show processea for all users
+	u = show them in user-oientation style
+	x = show rocesses not attached to a terminal(daemons, services)
+	l = long formate(add priority, nice value, flags etc)
+These are two types of processes :
+	Program Processes - shown in the foreground on the bash. example m-sleep 10
+	Background Processes - which run in the background.
+	use command and then '&'
+More about the processes
+	To get all the ps in the background
+	* Use command - jobs
+	To bring the processes from the background to foreground
+	* Use command - fg%(xx) where xx is the number from jobs command
+	To send a process to background press ctrl+z
+	Note - doing so will stop the process
+	To resume a process in the background
+	Use command - bg%(xx) where xx is again the jobs number
+	To kill the process(es) there are three commands kill, killall, pkill
+	All three commands can be used to kil a process
+	Examples - kill PID
+	Example : suppose let us create a process - sleep 45 & By clicking on enter you cn see the process ID
+	Ater that sudo kill process ID
+	Example : sudo kill 301242
+	killall sleep
+	Command for killall is sudo killall process name
+	pkill processname
+	Command for pkill is sudo pkill process name
+More commands
+	To force kill a ps
+	use command - kil -9 PID
+	or
+	pkill -f PID
+Process Monitoring :
+	There are two commands commonly used
+	uptime & top
+	uptime - just an interview
+	topo - this is realtime data
+	command inside top :
+	'shift+p' shot cpu usage(windows- ctrl+)
+	'shift+M' shot by memory usage
+	'k' kill process
+	'q' quit
+SSH is main topic
+	SSh - secure shell
+	The message you sent to any body the information is encripted
+Why SSh?
+	SSH - secure shell protocol - remote login and command execution on servers
+But why?
+	It protect credentials and traffic and MITM (man in the middle) attack
+	It provides confidential (encryption), integrity and authentication
+Use case : Remote Login ,SFTP, SCP, Port for forwarding, automation
+Command on the client machine ssh user@ipaddress
+Network connections
+	hostname : 
+	ni system Peru enti?
+	To change - hostname set-hostname xxx
+	ip address - ip a
+	ping - pin xxx.xxx.xx.xx
+	Addding/Modifying network connections
+	Command - nmtui
+	Paremeters to remember for example - connection name, interface name (en0p), auto connect, ipv4address/network, gateway adress, dns address
+	Note - after you add a connection you have activate the connection to work
+	the command used to change host name is sudo hostnamect1 set-hostname Krishna
+	to checvk the host name the command is hostname
+Shell Scripting
+	Extentions . Example .py, .c, .js, etc
+	next data type : 
+	integer, string, float, boolean, character, array.
+	to convet the regulart file to executable file
+	To save the file in vi click on ESC and enter the command :wq(to save and exit)
+	to save without exiting the command is :w
+	to save and quit the command is :x
+	to save and force exit the command is :wq!
+	Exit without saving the command is :q!
+	command - chmod u+x filename
+	Example :
+	You want to print you name or a letter for 100 or 1000 time so we will do
+	you created the file
+	vi script(click enter)
+	next click i to insert
+	After that write for i in {1..100};do
+					        echo krish(after echo command give any name what you want to print)
+				     done > krish1.txt(in which file you want to save)
+	After that click on the ESC
+	Now to save and exit for the page the command is :wq(click enter)
+	Now enter the command  to send the file to execute the command is chmod +xscript(filename click enter
+	To execute the command is ./script(click enter)
+	type the command ls to check the krish1.txt is saved or not
+	after that to check the krish is printed or not the command is cat krish1.txt
+	So you can see the output
+	hitmovie=sprit
+	echo "in 2027 the $hit=movie create record"
+	the use of $ is it call the function
+	the out put is :
+	in 2027 the sprit create record
+If you want t0 read the user input to store in a variable
+	guss what
+	command - read variablename
+	one more thing to note
+	double quotes = print the variable stored inside
+	single quotes =v pushpa etla chepthey atla print cheyalna
+
+	* Local Variable ; These are only within a code block or a function . you can actuallyt load these variables into your working shell using source
+	we have create a file using the extention.sh
+	vi krish.sh(click enter)
+	click i to insert
+	(write any thing you want)
+	recentmovie=yevadu
+	echo "recently watched movie is $recentmovie"(click ESC)(and type the :wq click enter)
+	enter the command - chmod +x krish.sh
+	now run the code - ./krish.sh
+	now the out put is recently watched movie is yevadu
+	we can see the outy put in another way
+	the command is source krish.sh
+	the output is - recently watched movie is yevadurecently watched movie is yevadu
+	To send any file to memory the command - source filename(with extention if extension is there)
+	* Environmental Variable - These changeas the behavior iof shell and user interface.
+	Example : $USER $HOME< $SHELL
+	environmental variables are known as pwd
+	* positional Paraemeters - These are the aruguments passed to a script from CLI
+	Example - ./xxxx arg1 arg2 arg3 these are saved in $0,$1,$2,$3
+	clear example :
+	Suppose we have ./krish this is me
+	this is me - known as parameters
+	Usually ,$0 refers to filename
+	Let us create file 
+	vi krish.sh(click enter)
+	click i to insert
+	(let us take)
+	firstmovie=$1
+	secoundmovie=$2
+	third movie=$3
+	echo "the first movie is $1"
+	echo "the secound movie is $2"
+	echo "the third movie is $3"
+	echo "$0"
+	echo "$*"
+	echo "$#"(click ESC)(and type the :wq click enter)
+	enter the command - chmod +x krish.sh
+	enter the command - chmod +x krish.sh
+	now run the code - ./krish.sh yevadu kalki saalar
+	So the output is 
+	the first movie is yevadu
+	the secound movie is kalki
+	the third movie is saalar
+	./krish.sh
+	yevadu kalki saalar
+	3
+	So here $1 is yevadu, $2 is kalki, $3 is saalar $0 is filename, $* it gives argument, $3 total no of arguments
+	$n = nth argument paassword
+	$* = Value of each argument
+	$# = give the number (total)of arguments passed
+	If you enter the command - cat /ect/paaswd(click enter)
+	At the end it shows you another user 
+	so to unlock it follow the steps below
+To unlock the user :
+	the first command er use is man usermod(click enter)
+	To unlock the user the command is -U
+	to exit from this usermod we have to click the q
+	Now we create one script 
+	* vi unlockuser.sh(click enter)
+	click i to insert
+	tempuser=$1
+	sudo usermod -U $1
+	echon "user unlock"type the :wq click enter)
+	enter the command - chmod +x unlockuser.sh
+	./krish.sh any user name in linux(what i mentioned in above)
+	* If-else :
+	if else fi statements
+	It is very simple like all other languages and in Bash
+	strucrure :
+	if_[_condition_]
+	then
+			statementsfi(oppositeof fi)
+	Operators
+	If we are using the integers
+	1) -gt - greater than
+	2) -ge - greater then or equal to
+	3) -lt - less than
+	4) -le - less than
+	5) -ne - not equal to
+	6) -eq - equal to
+	string comparing
+	1) = - two strings are equal
+	Example - if [$userinput_=_bob]
+	2) != - not equal
+	3) -n - is not equal
+	4) -z -is null
+	File Operation :
+	-f - is a regular file
+	-d - is a directory
+	-e - exists
+	-r - has read permissions
+	-w - has write permission
+	-x - has execute permission
+	-s - has non-zero size
+	if there elif then elseif
+	if you want to write the rather than if else condition we need to follow this
+	if_[_condition1_]
+	then
+	       statement
+	elif_[_condition2_]
+	then
+	       statement
+	else
+	       statement
+	fi
+	now the programming on the above all if elif coept
+	* Now we create one script 
+	vi ifelif.sh(click enter)
+	click i to insert
+	echo "one production value"
+	read i
+	if [ "$1" -le 50 ]
+	then
+			echo "this is low budget collections"
+	else
+			echo "this is crazy hit" 
+	fi(:wq (click enter))
+	enter the command - chmod +x ifelif.sh
+	now enter ./ifelif.sh
+ Now we create one script 
+	vi string.sh(click enter)
+	click i to insert
+	echo "who is your favorite hero"
+	read s
+	if [ "$s" = BOB ]
+	then
+		 echo "so good"
+	else
+		 echo "then"
+	fi {click ESC(:wq (click enter))}
+	enter the command - chmod +x string.sh
+	now enter ./string.sh
+	string is a case sensetive
+	||&&
+	||- ante or annatu, like condition1 or condition2 might be true
+		in other, renditlo edi true unna sare execute the statements
+		example- if_[_codition1_]||[_condition2_]
+		&&- and rendun conditions true aitheneexecute cheyyi
+		example - if_[_condition1_]&&[_condition2_]
+	Create some ramdom file and directories
+	toch f1 f2 f3 f4 f5 f6 f7 f8 f9(click enter and create directories)
+	touch f11 f22 f33 f44 f55 f66 f77(click enter)
+	vi complex.sh(click enter)
+	click i to insert
+	echo "tell me one random file name"
+	read f
+	if [ -n '$f" ]
+	then
+			if[ -f "$f" ]
+			then
+			     echo "this is a file"
+			else
+				 echo "this is directory"
+			fi
+	else
+		 echo "string is empty"
+		 fi {click ESC(:wq (click enter))}
+	enter the command - chmod +x complex.sh
+	now enter ./complex.sh
+	vi complex.sh(click enter)
+	click i to insert
+	echo "tell me one of the box office collection"
+	read b
+	if [ -n "$b" ]
+	then
+		if [ "$b" -le 1]
+		then
+			 echo "this is low level collection"
+		then
+		elif [ "$b" -gt 1 ] && [ "$b" -le 50 ]
+		then
+			 echo "this is middle level collection"
+		elif [ "$b" -ge 51 ] && [ "$b" -le 100 ]
+		then
+			 echo "this is middle level collection"
+		else
+			echo ""
+		fi
+	else
+		 echo "enter the correct number"
+	fi{click ESC(:wq (click enter))}
+	enter the command - chmod +x complex2.sh
+	now enter ./complex2.sh
+	Loops :
+		To do a particular task multipule time is know as Loops
+	1) first di "for" loop-
+	syntax 1 -
+	for variable in values
+	do
+		statement
+	done
+	Create some ramdom file and directories
+	toch f1 f2 f3 f4 f5 f6 f7 f8 f9(click enter and create directories)
+	touch f11 f22 f33 f44 f55 f66 f77(click enter)
+	* vi functions.sh(click enter)
+	click i to insert
+	for i in *f*
+	do
+		if [ -d "$i ]
+		then
+			 rm -r "$i"
+		fi
+	done{click ESC(:wq (click enter))}
+	enter the command - chmod +x functions.sh
+	now enter ./functions.sh
+	output is it remove all directories
+	* for loop :
+	Syntax 2 :
+	for((initialization;condition;decrement/increment))
+	do
+		statements
+	done
+	* vi functions2.sh(click enter)
+	click i to insert
+	for((i=0;i<5;i++))
+	do
+		"nothing"
+	done{click ESC(:wq (click enter))}
+	enter the command - chmod +x functions2.sh
+	now enter ./functions.sh
+	* While Loop
+	Print the statement until the condition is false
+	syntax :
+	while [_condition_]
+	do
+		 statements
+	done
+	* vi while.sh(click enter)
+	click i to insert
+	i=0
+	while [ "$i" -lt 5 ]
+	do
+		 echo "i am fine"
+		 i=$(("$i"+1))
+	done{click ESC(:wq (click enter))}
+	enter the command - chmod +x while.sh
+	now enter ./while.sh
+	we need to give the increment . because without the increment the given statement prints infinite times
+	* until
+	execute statement until the condition gets true
+	syntax :
+	* until [_condition_]
+	do
+		 statement
+	done
+	* vi untile.sh(click enter)
+	click i to insert
+	i=0
+	until [ "$i" -ge 5 ]
+	do
+	echo "user"
+	read u
+		if [ "$u" != kowshik ]
+		then
+			 echo "please enter correct username"
+			i=$(("$i"+1))
+		else{click ESC(:wq (click enter))}
+	enter the command - chmod +x while.sh
+	now enter ./while.sh
+			 echo "while kowshik"
+			 i=5
+		fi
+	done{click ESC(:wq (click enter))}
+	enter the command - chmod +x untile.sh
+	now enter ./untile.sh
